@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Dashboard — EduControl{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div><p class="text-secondary mb-1">Boshqaruv paneli</p><h1 class="h3 mb-0">{{ organization.name }}</h1></div>
+  <span class="badge text-bg-primary">{{ membership.get_role_display }}</span>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="panel"><div class="text-secondary small">Jami faol o‘quvchilar</div><div class="display-6 fw-bold">{{ student_count }}</div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="panel"><div class="text-secondary small">Markaz holati</div><div class="h3 mt-2">Faol</div></div></div>
+</div>
+<div class="panel"><h2 class="h5">So‘nggi o‘quvchilar</h2>
+{% if recent_students %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Ism</th><th>Telefon</th><th>Holat</th></tr></thead><tbody>
+{% for student in recent_students %}<tr><td>{{ student.first_name }} {{ student.last_name }}</td><td>{{ student.phone|default:"—" }}</td><td>{{ student.get_status_display }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="text-secondary mb-0">Hozircha o‘quvchilar qo‘shilmagan. Keyingi bosqichda o‘quvchi CRUD sahifalari ulanadi.</p>{% endif %}
+</div>
+{% endblock %}
